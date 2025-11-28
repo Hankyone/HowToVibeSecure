@@ -1,13 +1,13 @@
 /* Clean, projection-optimized design */
 :root {
   /* Light theme with cohesive pastel palette for projection */
-  --bg: #ffffff; 
-  --bg-elev: #f8fafc; 
+  --bg: #ffffff;
+  --bg-elev: #f8fafc;
   --bg-card: #f1f5f9;
-  --text: #0f172a; 
-  --text-dim: #475569; 
+  --text: #0f172a;
+  --text-dim: #475569;
   --text-muted: #64748b;
-  
+
   /* Cohesive pastel palette */
   --pastel-blue: #93c5fd;
   --pastel-indigo: #a5b4fc;
@@ -16,22 +16,62 @@
   --pastel-green: #86efac;
   --pastel-orange: #fdba74;
   --pastel-red: #fca5a5;
-  
+
   /* Primary accent colors for interactive elements */
   --accent-primary: #3b82f6;
   --accent-secondary: #8b5cf6;
   --accent-success: #10b981;
   --accent-warning: #f59e0b;
   --accent-danger: #ef4444;
-  
+
   /* Default accent (will be overridden per slide) */
-  --accent: var(--accent-primary); 
+  --accent: var(--accent-primary);
   --accent-dim: #2563eb;
   --accent-rgb: 59, 130, 246;
-  
-  --border: #e2e8f0; 
+
+  --border: #e2e8f0;
   --subtle: #f1f5f9;
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark mode theme */
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-elev: #1e293b;
+  --bg-card: #334155;
+  --text: #f1f5f9;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --border: #475569;
+  --subtle: #1e293b;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  /* Brighter accents for dark mode */
+  --accent-primary: #60a5fa;
+  --accent-secondary: #a78bfa;
+  --accent-success: #34d399;
+  --accent-warning: #fbbf24;
+  --accent-danger: #f87171;
+}
+
+/* Auto dark mode based on system preference (when no explicit theme set) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0f172a;
+    --bg-elev: #1e293b;
+    --bg-card: #334155;
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --border: #475569;
+    --subtle: #1e293b;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --accent-primary: #60a5fa;
+    --accent-secondary: #a78bfa;
+    --accent-success: #34d399;
+    --accent-warning: #fbbf24;
+    --accent-danger: #f87171;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -387,9 +427,184 @@ a:hover {
   --accent-rgb: 245, 158, 11;
   --accent-pastel: var(--pastel-orange);
 }
-.slide[data-color="red"] { 
-  --accent: var(--accent-danger); 
+.slide[data-color="red"] {
+  --accent: var(--accent-danger);
   --accent-dim: #dc2626;
   --accent-rgb: 239, 68, 68;
   --accent-pastel: var(--pastel-red);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 200ms ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  position: absolute;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg); }
+.theme-toggle .icon-sun { opacity: 0; transform: rotate(-90deg); }
+
+[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(90deg); }
+[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(0deg); }
+
+/* Help button */
+.help-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 70px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 200ms ease;
+}
+
+.help-toggle:hover {
+  transform: scale(1.1);
+  background: var(--accent);
+  color: white;
+}
+
+/* Keyboard shortcuts modal */
+.shortcuts-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.shortcuts-modal.show {
+  display: flex;
+}
+
+.shortcuts-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+}
+
+.shortcuts-content {
+  position: relative;
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+}
+
+.shortcuts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.shortcuts-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.shortcuts-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0.25rem;
+  line-height: 1;
+  transition: color 150ms ease;
+}
+
+.shortcuts-close:hover {
+  color: var(--text);
+}
+
+.shortcuts-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.shortcut-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.shortcut-keys {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.shortcut-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.shortcut-desc {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.shortcuts-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }

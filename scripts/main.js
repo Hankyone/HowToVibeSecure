@@ -151,6 +151,16 @@ function checkContentOverflow() {
 function initKeyboardNav() {
   window.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes((e.target && e.target.tagName) || '')) return;
+
+    // Check if shortcuts modal is open
+    const shortcutsModal = $('#shortcutsModal');
+    if (shortcutsModal && shortcutsModal.classList.contains('show')) {
+      if (e.key === 'Escape') {
+        closeShortcutsModal();
+      }
+      return;
+    }
+
     if (e.key === 'j' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
       nextSection(1);
@@ -168,8 +178,67 @@ function initKeyboardNav() {
       const s = getSections();
       s[s.length - 1]?.scrollIntoView({ behavior: 'smooth' });
     }
+    if (e.key === 'd' || e.key === 'D') {
+      toggleTheme();
+    }
+    if (e.key === '?') {
+      e.preventDefault();
+      openShortcutsModal();
+    }
   });
 }
+
+// Theme management
+function initTheme() {
+  const toggle = $('#themeToggle');
+  if (!toggle) return;
+
+  // Load saved theme or detect system preference
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+
+  toggle.addEventListener('click', toggleTheme);
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const currentTheme = root.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+  root.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+}
+
+// Shortcuts modal
+function initShortcutsModal() {
+  const helpToggle = $('#helpToggle');
+  if (helpToggle) {
+    helpToggle.addEventListener('click', openShortcutsModal);
+  }
+}
+
+function openShortcutsModal() {
+  const modal = $('#shortcutsModal');
+  if (modal) {
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeShortcutsModal() {
+  const modal = $('#shortcutsModal');
+  if (modal) {
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+}
+
+// Make functions globally available
+window.openShortcutsModal = openShortcutsModal;
+window.closeShortcutsModal = closeShortcutsModal;
+window.toggleTheme = toggleTheme;
 
 function initSnapWheel() {
   const scroller = getScroller();
@@ -318,6 +387,8 @@ function main() {
     initSnapWheel();
     initTOC();
     initViewportStabilization();
+    initTheme();
+    initShortcutsModal();
     
     // Auto-show timeline on interaction
     let uiTimer = null;
