@@ -17,7 +17,7 @@ function buildSlides() {
     '04-ai-prompts.html', '05-secrets.html', '06-rls.html',
     '07-xss-demo.html', '08-api-limits.html', '09-cors-headers.html',
     '10-storage.html', '11-server-calls.html', '12-vuln-classes.html',
-    '13-keep-current.html', '14-rls-testing.html', '15-checklist.html',
+    '13-keep-current.html', '14-threat-modeling.html', '15-checklist.html',
     '16-resources.html'
   ];
 

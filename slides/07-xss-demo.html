@@ -4,24 +4,38 @@
   <div id="xssMount" class="demo">
     <h4>XSS Protection Demo</h4>
     <div class="demo-inputs">
-      <label for="xssInput"><strong>Try some HTML/JS</strong></label>
-      <textarea id="xssInput" rows="4" placeholder="Try: &lt;img src=x onerror=alert('XSS!')&gt;"></textarea>
+      <label for="xssInput"><strong>Enter some HTML/JS to test:</strong></label>
+      <textarea id="xssInput" rows="3" placeholder="Try: &lt;img src=x onerror=alert('XSS!')&gt;"></textarea>
       <div class="demo-buttons">
-        <button id="btnInsecure" class="danger-btn">Render (insecure)</button>
-        <button id="btnSecure" class="safe-btn">Render (escaped)</button>
+        <button id="btnCompare" class="warning-btn">Compare Both</button>
+        <button id="btnInsecure" class="danger-btn">Insecure Only</button>
+        <button id="btnSecure" class="safe-btn">Secure Only</button>
         <button id="btnClear">Clear</button>
       </div>
     </div>
-    <div class="demo-output">
+    <div class="xss-comparison" id="xssComparison" style="display:none;">
+      <div class="xss-side insecure-side">
+        <div class="side-header danger">Insecure: innerHTML</div>
+        <div id="xssOutInsecure" class="xss-output insecure"></div>
+      </div>
+      <div class="xss-side secure-side">
+        <div class="side-header safe">Secure: textContent</div>
+        <div id="xssOutSecure" class="xss-output secure"></div>
+      </div>
+    </div>
+    <div class="demo-output" id="xssSingleOutput">
       <strong>Output</strong>
       <div id="xssOut"></div>
+    </div>
+    <div id="xssCodePreview" class="code-preview" style="display:none;">
+      <strong>Escaped HTML preview:</strong>
+      <code id="xssEscapedCode"></code>
     </div>
   </div>
   <details class="notes">
     <summary>Speaker notes</summary>
     <ul>
-      <li>Show an <code>&lt;img onerror&gt;</code> payload executing in the insecure path</li>
-      <li>Toggle to the secure path to see proper escaping</li>
+      <li>Use "Compare Both" to show side-by-side: insecure (innerHTML) vs secure (textContent)</li>
       <li>Demo the "Cookie Theft" payload - explain how this steals session cookies</li>
       <li><strong>Important:</strong> CORS doesn't prevent XSS cookie theft because the malicious script runs on your own domain (same-origin)</li>
       <li><strong>What prevents cookie theft:</strong> CSP (blocks script execution), HttpOnly cookies (prevents document.cookie access), input sanitization</li>

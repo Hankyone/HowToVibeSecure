@@ -522,17 +522,87 @@ button:disabled {
 }
 
 /* XSS Demo specific */
-.demo-inputs, .demo-output { 
-  margin: 1rem 0; 
+.demo-inputs, .demo-output {
+  margin: 1rem 0;
 }
-.demo-buttons { 
-  display: flex; 
-  gap: 0.75rem; 
-  margin-top: 1rem; 
-  flex-wrap: wrap; 
+.demo-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
   align-items: center;
 }
-/* Legacy button overrides - handled by unified styling above */
+
+/* XSS Side-by-side comparison */
+.xss-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.xss-side {
+  display: flex;
+  flex-direction: column;
+}
+
+.side-header {
+  padding: 0.5rem 0.75rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 6px 6px 0 0;
+  text-align: center;
+}
+
+.side-header.danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-danger);
+  border: 1px solid var(--accent-danger);
+  border-bottom: none;
+}
+
+.side-header.safe {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-success);
+  border: 1px solid var(--accent-success);
+  border-bottom: none;
+}
+
+.xss-comparison .xss-output {
+  border-radius: 0 0 6px 6px;
+  margin-top: 0;
+  min-height: 80px;
+  flex: 1;
+}
+
+.xss-comparison .xss-output::before {
+  display: none;
+}
+
+.code-preview {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.code-preview code {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--bg-card);
+  border-radius: 4px;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .xss-comparison {
+    grid-template-columns: 1fr;
+  }
+}
 
 .xss-output { 
   padding: 1rem; 
